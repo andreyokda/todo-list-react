@@ -4,13 +4,11 @@ function App() {
   const [todos, setTodos] = useState([]);
   const [input, setInput] = useState('');
 
-  // Загрузка из localStorage при старте
   useEffect(() => {
     const savedTodos = JSON.parse(localStorage.getItem('todos'));
     if (savedTodos) setTodos(savedTodos);
   }, []);
 
-  // Сохранение в localStorage при изменении todos
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
@@ -41,16 +39,16 @@ function App() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Add a new task"
+          placeholder="Добавить новую задачу"
           onKeyPress={(e) => e.key === 'Enter' && addTodo()}
         />
-        <button onClick={addTodo}>Add</button>
+        <button onClick={addTodo}>Добавить</button>
       </div>
       <ul>
         {todos.map((todo, index) => (
           <li key={index} className={todo.completed ? 'completed' : ''}>
             <span onClick={() => toggleComplete(index)}>{todo.text}</span>
-            <button onClick={() => deleteTodo(index)}>Delete</button>
+            <button onClick={() => deleteTodo(index)}>Удалить</button>
           </li>
         ))}
       </ul>
